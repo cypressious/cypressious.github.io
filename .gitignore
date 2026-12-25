@@ -55,7 +55,13 @@ obj
 .idea/**/gradle.xml
 .idea/**/libraries
 
+# Nuxt
+.nuxt
+.output
+.data
+dist
+
+# Leftovers of the old Gridsome build
 .cache
 /src/.temp
-dist
 /static/rss.xml

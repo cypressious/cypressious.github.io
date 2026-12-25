@@ -2,7 +2,7 @@
 
 Built using
 
-- Gridsome SSG framework (doesn't seem to be maintained anymore)
+- Nuxt with Nuxt Content, generated as a static site
 - Vue
 - SASS
 - Bulma
@@ -11,6 +11,8 @@ Hosted on GitHub Pages
 
 ## Build instructions
 
+Requires Node 24.15+ or 26+.
+
 ### Installing dependencies
 ```
 yarn
@@ -18,12 +20,19 @@ yarn
 
 ### Local development
 ```
-yarn develop
+yarn dev
 ```
 
 ### Building production
 ```
-yarn build
+yarn generate
+```
+
+The result is written to `.output/public`. Use `yarn preview` to serve it locally.
+
+### Checking types
+```
+yarn typecheck
 ```
 
 ## Deployment

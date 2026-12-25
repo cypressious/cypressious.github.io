@@ -1,39 +1,35 @@
 {
-  "name": "gridsome-website",
+  "name": "rakhman.info",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24.15.0 || >=26.0.0"
+  },
   "scripts": {
-    "build": "gridsome build",
-    "develop": "gridsome develop",
-    "explore": "gridsome explore",
-    "upgrades": "yarn upgrade-interactive --latest",
-    "predeploy": "gridsome build",
-    "deploy": "gh-pages -b master -d dist",
-    "purgecss": "node .scripts/purgecss.mjs"
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "typecheck": "nuxt typecheck",
+    "postinstall": "nuxt prepare",
+    "upgrades": "yarn upgrade-interactive --latest"
   },
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "6.6.0",
-    "@fortawesome/free-brands-svg-icons": "6.6.0",
-    "@fortawesome/free-solid-svg-icons": "6.6.0",
-    "@fortawesome/vue-fontawesome": "2.0.10",
-    "@gridsome/plugin-sitemap": "0.4.0",
-    "@gridsome/remark-prismjs": "0.5.0",
-    "@gridsome/source-filesystem": "0.6.2",
-    "@gridsome/transformer-remark": "0.6.4",
-    "bulma": "0.9.4",
-    "gh-pages": "6.2.0",
-    "gridsome": "0.7.23",
-    "gridsome-plugin-rss": "1.4.0",
-    "lodash-es": "4.17.23"
+    "@fortawesome/fontawesome-svg-core": "7.3.1",
+    "@fortawesome/free-brands-svg-icons": "7.3.1",
+    "@fortawesome/free-solid-svg-icons": "7.3.1",
+    "@fortawesome/vue-fontawesome": "3.3.3",
+    "@nuxt/content": "3.17.1",
+    "@nuxtjs/sitemap": "9.4.1",
+    "bulma": "1.0.4",
+    "feed": "6.0.0",
+    "nuxt": "4.7.1",
+    "vue": "3.5.48",
+    "vue-router": "5.7.7",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@types/lodash-es": "4.17.12",
-    "gridsome-plugin-typescript": "0.4.0",
-    "purgecss": "5.0.0",
-    "sass": "1.91.0",
-    "sass-loader": "10.5.2",
-    "ts-loader": "8.3.0",
-    "typescript": "4.2.4",
-    "vue-class-component": "7.2.6",
-    "vue-property-decorator": "9.1.2"
+    "sass": "2.3.0",
+    "typescript": "6.0.3",
+    "vue-tsc": "3.4.4"
   }
 }

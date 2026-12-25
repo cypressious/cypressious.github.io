@@ -18,11 +18,11 @@ Note: You can get the complete project over at https://github.com/cypressious/se
 
 The main entry to our extension is a toolbar button. When clicking the button, a popup is shown where you can select the beast you want to show.
 
-![The popup, appearing when the toolbar button is clicked](./images/extension-popup.png)
+![The popup, appearing when the toolbar button is clicked](/blog/images/extension-popup.png)
 
 Because extension scripts run isolated from the content process, a script running in a toolbar popup can’t manipulate the DOM of a tab directly. That’s why we require a second content script that is injected in the current tab which handles the DOM manipulation. The two scripts will then communicate via messages.
 
-![Selecting a beast will make it appear in the current tab](./images/extension-frog.png)
+![Selecting a beast will make it appear in the current tab](/blog/images/extension-frog.png)
 
 ## The setup
 
@@ -152,7 +152,7 @@ fun main(args: Array<String>) {
 
 Injecting a script is asynchronous and returns a `Promise` which Kotlin JS supports out of the box.
 
-### Working with external declarations - the static way
+### [Working with external declarations - the static way]{#working-with-external-declarations---the-static-way}
 
 To interact with the `browser`, we use the top-level property browser which contains properties for all the different APIs. However, the Kotlin compiler can’t magically know about these declarations which is why we have to write them down first. For this usecase, the language offers the [`external modifier`](https://kotlinlang.org/docs/reference/js-interop.html#external-modifier).
 
@@ -278,7 +278,7 @@ To prevent the script from running multiple times, we set a property `hasRun` of
 
 Next, we listen for messages and upon receiving them either display or remove an image of a beast.
 
-### Working with external declarations - the dynamic way
+### [Working with external declarations - the dynamic way]{#working-with-external-declarations---the-dynamic-way}
 
 Again, we need to call an API defined in the external property browser. As an alternative to writing the whole declaration, we can take a shortcut and simply declare
 
@@ -307,17 +307,17 @@ Changes to the code will be picked up nearly instantly.
 
 If we need to, we can also take a look at the code in the browser. To debug the content script, open the developer tools and click on **Debugger**. You should be able to see the (Kotlin!) code of the content script and even set breakpoints.
 
-![Debugging a content script with Source Maps](./images/debugging-extension.png)
+![Debugging a content script with Source Maps](/blog/images/debugging-extension.png)
 
 ### Debugging the popup script
 
 To debug the popup script, open `about:debugging` and click on “Debug” beneath your extension.
 
-![The about:debugging interface](./images/debugging-popup.png)
+![The about:debugging interface](/blog/images/debugging-popup.png)
 
 A new developer tools window should open. Make sure to toggle the visibility for popup scripts in the top-right corner.
 
-![](./images/popup-toggle.png)
+![](/blog/images/popup-toggle.png)
 
 Unfortunately, here we only see the generated JS code. There is an [open issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1418798) on the Firefox bugtracker, so hopefully this is fixed soon.
 

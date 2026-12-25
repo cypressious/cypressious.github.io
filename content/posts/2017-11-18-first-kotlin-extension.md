@@ -26,7 +26,7 @@ Apart from that, we will be using IntelliJ IDEA 2017.2.6 with the Kotlin plugin 
 
 In Intelli IDEA, we create a new Gradle based project and check the **Kotlin (JavaScript)** option.
 
-![Creating a new project using the Kotlin (JavaScript) variant](./images/new-kotlin-js.png)
+![Creating a new project using the Kotlin (JavaScript) variant](/blog/images/new-kotlin-js.png)
 
 We proceed through the wizard until the empty project is created and opened.
 
@@ -84,7 +84,7 @@ Now it’s time to test our extension. First, we need to compile our code and sh
 
 You can run the Gradle task from IntelliJ IDEA by creating a run configuration like so
 
-![Intellij IDEA run configuration for continuously compiling the Kotlin JS code](./images/kotlin-js-run-config.png)
+![Intellij IDEA run configuration for continuously compiling the Kotlin JS code](/blog/images/kotlin-js-run-config.png)
 
 or from the command line by running
 
@@ -102,7 +102,7 @@ from a terminal. Hint: IntelliJ IDEA has a [built-in terminal](https://www.jetbr
 
 In the just launched browser, we navigate to [kotlinlang.org](https://kotlinlang.org). We are greeted with a beautiful red border to demonstrate that the extension is working.
 
-![Our first Kotlin Firefox extension in effect](./images/kotlin-first-extension.png)
+![Our first Kotlin Firefox extension in effect](/blog/images/kotlin-first-extension.png)
 
 Now, let’s change the color of the border from red to green. To do so, we modify our code to
 

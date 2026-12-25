@@ -215,7 +215,7 @@ fun test(bar: Bar) {
 Using IntelliJ IDEA, we can migrate all callers of the deprecated method inside our project to the parameterless
 overload.
 
-![IntelliJ IDEA suggests replacing calls to the deprecated method in the whole project](./images/replace-deprecated.png)
+![IntelliJ IDEA suggests replacing calls to the deprecated method in the whole project](/blog/images/replace-deprecated.png)
 
 ## Force Resolution to Non-Contextual Overload
 

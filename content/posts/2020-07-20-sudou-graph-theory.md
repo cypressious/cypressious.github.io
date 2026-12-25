@@ -16,7 +16,7 @@ Programming a Sudoku solver is not very difficult. Even though Sudokus are known
 
 Consider the following row of a Sudoku. Completed cells contain one big number. The other cells contain remaining _candidates_ as smaller digits. 
 
-![](./images/sudoku1.png)
+![](/blog/images/sudoku1.png)
 
 Cells 1 and 3 of the row can only contain the digits 1 and 9. The two possible solutions are:
 
@@ -25,15 +25,15 @@ Cells 1 and 3 of the row can only contain the digits 1 and 9. The two possible s
 
 From this we can deduce that the digits 1 and 9 can **never** appear in any other cell in this row. This means we can eliminate the candidates 1 and 9 from cells 7 and 8. From now on we'll mark tuples as colored in cyan, and the cells with possible eliminations colored in purple.
 
-![](./images/sudoku2.png)
+![](/blog/images/sudoku2.png)
 
 After the elimination, the 19-tuple is still there, but it's not _useful_ anymore because we can't deduce any more eliminations.
 
-![](./images/sudoku1_eliminated.png)
+![](/blog/images/sudoku1_eliminated.png)
 
 This technique isn't limited to pairs. The following image shows a 4789-quadruple (cyan). Accordingly, the candidates 7 and 9 can be eliminated from cells 1 and 3 (purple).
 
-![](./images/sudoku3.png)
+![](/blog/images/sudoku3.png)
 
 We can generalize the rule by defining a tuple as follows:
 
@@ -61,21 +61,21 @@ It is easy to see that our implementation has to involve a lot of nested loops. 
 
 Consider an undirected graph, where the vertices are the cells of the row, column or box (that don't have a solution filled in). For every two cells that _share_ a candidate, we'll add an edge. Let's look at our first example visualized as a graph:
 
-![](./images/sudoku-graph1.png)
+![](/blog/images/sudoku-graph1.png)
 
 A [component](https://en.wikipedia.org/wiki/Component_(graph_theory)) is a subgraph where all vertices are connected directly or indirectly. If you start at any cell you can construct the component it's part of using a breadth-first or depth-first search.
 
 We can see that tuples _have to be_ part of a component as they need to share candidates[^1]. But how can we tell if the tuple is _useful_? Let's ask the opposite question: When is a tuple not useful? If it doesn't share any candidates with another cell, then the tuple must be _the whole_ component. Here's an example:
 
-![](./images/sudoku-graph1_after.png)
+![](/blog/images/sudoku-graph1_after.png)
 
 If, however, the tuple is part of a bigger component, then it must be useful, i.e. there are candidates that can be eliminated. In our original case, the tuple helps us eliminate 1 and 9 from the rest of the component.
 
-![](./images/sudoku-graph1_colored.png)
+![](/blog/images/sudoku-graph1_colored.png)
 
 Let's look at one more example. We can see that the 4789-quadruple allows us to eliminate the 9 from the purple vertex as they are part of a component.
 
-![](./images/sudoku-graph2_colored.png)
+![](/blog/images/sudoku-graph2_colored.png)
 
 With this knowledge at hand I found it relatively easy to write down the algorithm. Here's how it could look:
 
@@ -103,4 +103,4 @@ You can find my own implementation of the algorithm on [Github](https://github.c
 
 ## Footnotes
 
-[^1] Technically, we can construct pseudo tuples that aren't connected where each cell only has one candidate, but then we could immediately enter the digit into that cell.
+[^1]: Technically, we can construct pseudo tuples that aren't connected where each cell only has one candidate, but then we could immediately enter the digit into that cell.

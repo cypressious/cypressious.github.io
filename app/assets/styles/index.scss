@@ -1,0 +1,58 @@
+@use 'colors';
+
+// Only the parts of Bulma that the site uses.
+@use 'bulma/sass/utilities' with (
+  $primary: colors.$cyan,
+  $link: colors.$blue,
+  $info: colors.$blue,
+  $success: colors.$green,
+  $warning: colors.$yellow,
+  $danger: colors.$red
+);
+@use 'bulma/sass/themes/light';
+@use 'bulma/sass/themes/dark';
+@use 'bulma/sass/themes/setup';
+@use 'bulma/sass/base';
+@use 'bulma/sass/elements/button';
+@use 'bulma/sass/elements/content';
+@use 'bulma/sass/elements/icon';
+@use 'bulma/sass/elements/notification';
+@use 'bulma/sass/elements/tag';
+@use 'bulma/sass/elements/title';
+@use 'bulma/sass/components/navbar';
+@use 'bulma/sass/grid/columns';
+@use 'bulma/sass/layout/container' with ($container-max-width: 900px);
+@use 'bulma/sass/layout/level';
+@use 'bulma/sass/helpers/typography';
+
+// Only .mb-1 to .mb-3, with larger steps than Bulma's defaults.
+@use 'bulma/sass/helpers/spacing' with (
+  $spacing-values: ("1": 1rem, "2": 2rem, "3": 3rem),
+  $spacing-directions: ("bottom": "b"),
+  $spacing-shortcuts: ("margin": "m"),
+  $spacing-horizontal: null,
+  $spacing-vertical: null
+);
+
+// Same as bulma/sass/themes, but without the selectors for switching themes manually.
+:root {
+  @include light.light-theme;
+  @include setup.setup-theme;
+
+  @media (prefers-color-scheme: dark) {
+    @include dark.dark-theme;
+  }
+
+  // Bulma would pick black text for these backgrounds.
+  --bulma-primary-invert-l: 100%;
+  --bulma-success-invert-l: 100%;
+}
+
+// Replaces bulma/sass/helpers/color, which adds 180 KB of unused classes.
+.has-text-primary {
+  color: var(--bulma-primary) !important;
+}
+
+.has-text-white {
+  color: var(--bulma-white) !important;
+}
