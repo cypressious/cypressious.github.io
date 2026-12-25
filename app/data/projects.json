@@ -115,5 +115,19 @@
         "href": "https://github.com/cypressious/intellij-angular-split-buttons"
       }
     ]
+  },
+  {
+    "title": "Recipe Plan",
+    "subtitle": "Android and desktop app for planning meals and saving recipes, synced with Google Sheets",
+    "tags": [
+      "Kotlin", "Compose Multiplatform", "Android"
+    ],
+    "links": [
+      {
+        "icon": "github",
+        "title": "Github",
+        "href": "https://github.com/cypressious/RecipePlan"
+      }
+    ]
   }
 ]
