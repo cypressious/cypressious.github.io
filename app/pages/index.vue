@@ -30,12 +30,6 @@
             <Projects/>
         </div>
 
-        <div class="paragraph">
-            <h2 class="is-size-3 mb-1">Technologies</h2>
-
-            <Technologies/>
-        </div>
-
         <div v-if="talk" class="paragraph">
             <h2 class="is-size-3 mb-1">Latest Talk</h2>
 

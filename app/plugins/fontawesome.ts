@@ -1,16 +1,12 @@
 import { config, library } from '@fortawesome/fontawesome-svg-core';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import {
-    faAndroid,
     faBluesky,
     faFirefoxBrowser,
     faGithub,
     faGooglePlay,
-    faHtml5,
-    faJava,
     faLinkedin,
     faMastodon,
-    faMicrosoft,
     faStackOverflow,
     faTwitter,
     faXing
@@ -18,7 +14,6 @@ import {
 import {
     faArrowLeft,
     faCircle,
-    faDatabase,
     faEye,
     faFilePdf,
     faGlobe,
@@ -28,8 +23,8 @@ import {
 export default defineNuxtPlugin(() => {
     config.autoAddCss = false;
     library.add(
-        faCircle, faEye, faFilePdf, faVideo, faArrowLeft, faGlobe, faDatabase,
-        faGithub, faStackOverflow, faTwitter, faLinkedin, faXing, faGooglePlay, faJava, faAndroid, faMicrosoft, faHtml5,
+        faCircle, faEye, faFilePdf, faVideo, faArrowLeft, faGlobe,
+        faGithub, faStackOverflow, faTwitter, faLinkedin, faXing, faGooglePlay,
         faFirefoxBrowser, faMastodon, faBluesky
     );
 });
