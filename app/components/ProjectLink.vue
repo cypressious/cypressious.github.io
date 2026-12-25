@@ -6,6 +6,7 @@
 </template>
 
 <script setup lang="ts">
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import type { LinkProps } from '~/types/link';
 
 const { iconCategory = 'fab' } = defineProps<LinkProps>();

@@ -31,6 +31,8 @@
 </template>
 
 <script setup lang="ts">
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+
 const slug = useRoute('blog-slug').params.slug;
 
 const { data: post } = await useAsyncData(`post-${slug}`, () =>

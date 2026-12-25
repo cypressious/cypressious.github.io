@@ -21,6 +21,8 @@
 </template>
 
 <script setup lang="ts">
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+
 const technologies = [
     {
         color: 'is-link',

@@ -67,6 +67,17 @@ export default defineNuxtConfig({
         }
     },
 
+    hooks: {
+        // Nuxt still sets the option under its old name, which Vite warns about.
+        'vite:extendConfig'(config) {
+            const css: { devSourcemap?: boolean } | undefined = config.css;
+            if (css?.devSourcemap === undefined) return;
+
+            Object.assign(config, { dev: { ...config.dev, sourcemap: { css: css.devSourcemap } } });
+            delete css.devSourcemap;
+        }
+    },
+
     // Prerendered as static pages that redirect using a meta refresh tag.
     routeRules: {
         '/gh': { redirect: 'https://github.com/cypressious/' },
@@ -77,6 +88,10 @@ export default defineNuxtConfig({
     },
 
     nitro: {
+        rollupConfig: {
+            // On Windows, Nuxt references its cache driver by file URL. Node can load it, but Rollup can't bundle it.
+            external: [/^file:\/\/\//]
+        },
         prerender: {
             failOnError: true,
             // Nuxt renders both /cv and /cv/, which share a cache file. Writing it concurrently fails on Windows.

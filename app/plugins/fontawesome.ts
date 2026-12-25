@@ -24,16 +24,12 @@ import {
     faGlobe,
     faVideo
 } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon, FontAwesomeLayers } from '@fortawesome/vue-fontawesome';
 
-config.autoAddCss = false;
-library.add(
-    faCircle, faEye, faFilePdf, faVideo, faArrowLeft, faGlobe, faDatabase,
-    faGithub, faStackOverflow, faTwitter, faLinkedin, faXing, faGooglePlay, faJava, faAndroid, faMicrosoft, faHtml5,
-    faFirefoxBrowser, faMastodon, faBluesky
-);
-
-export default defineNuxtPlugin(({ vueApp }) => {
-    vueApp.component('FontAwesomeIcon', FontAwesomeIcon);
-    vueApp.component('FontAwesomeLayers', FontAwesomeLayers);
+export default defineNuxtPlugin(() => {
+    config.autoAddCss = false;
+    library.add(
+        faCircle, faEye, faFilePdf, faVideo, faArrowLeft, faGlobe, faDatabase,
+        faGithub, faStackOverflow, faTwitter, faLinkedin, faXing, faGooglePlay, faJava, faAndroid, faMicrosoft, faHtml5,
+        faFirefoxBrowser, faMastodon, faBluesky
+    );
 });
